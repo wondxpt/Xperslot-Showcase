@@ -1,27 +1,19 @@
-# LinkedIn publishing through Buffer Free
+# LinkedIn content and image pipeline
 
-This repository can publish two original image posts per week to a connected **personal LinkedIn profile** through Buffer's current GraphQL API. It does not depend on Metricool's paid LinkedIn publishing tier.
+This public repository hosts two original 1200×627 JPG assets for each weekly LinkedIn content batch. Publishing remains with the already connected Metricool personal-profile integration in ChatGPT; no Buffer account, API key or paid media host is required.
 
-## One-time setup by the account owner
+## Weekly process
 
-1. Create a Buffer account on the Free plan: https://buffer.com/
-2. Connect the personal LinkedIn profile (not a LinkedIn Group) in Buffer.
-3. In Buffer, open **Settings → API** and create a personal API key.
-4. In this GitHub repository, open **Settings → Secrets and variables → Actions → New repository secret**. Add the secret named `BUFFER_API_KEY` and paste the key there. Never paste the key into chat, a file, an issue, or a workflow log.
-5. If the Buffer account has more than one LinkedIn channel, add a repository Actions variable named `BUFFER_LINKEDIN_CHANNEL_ID` with the exact channel ID. With exactly one LinkedIn profile, the workflow discovers it automatically.
+1. The ChatGPT Afternoon task creates exactly two truthful English LinkedIn posts and two image-card briefs on Monday. It writes them to `social/content_queue.json` using the latest GitHub blob SHA and reads the file back.
+2. A GitHub Actions push trigger (and a Monday 16:00 Asia/Tehran backup schedule) runs `social/render_linkedin_assets.py`. Pillow creates two separate 1200×627 JPG files and adds stable raw.githubusercontent.com URLs to the queue.
+3. The workflow commits the images, fetches both public URLs and verifies their JPEG content before setting queue status to `assets_verified`.
+4. The ChatGPT Evening task reads the verified queue and schedules both posts through Metricool brand 8013727, using the public image URLs, LinkedIn provider, and `autoPublish=true`. It reads Metricool's schedule back and records the post IDs.
+5. The Weekly LinkedIn–Metricool Review task checks actual publication status and available analytics. Missing metrics are unavailable, not zero.
 
-The secret is only read by GitHub-hosted Actions. It is not stored in this repository. The public image files contain marketing graphics only, not account credentials or personal documents.
+## Safety and evidence
 
-## How it works
-
-- The ChatGPT Afternoon workflow creates exactly two distinct English posts on Mondays and writes them to `social/content_queue.json`.
-- At 16:00 Asia/Tehran each Monday, the publisher Action creates two separate 1200×627 JPG assets with Pillow, commits them to this public repository, and uses immutable public `raw.githubusercontent.com` URLs.
-- The Action validates the Buffer personal API key and connected LinkedIn profile, checks existing posts to prevent duplicates, creates two custom-time posts for Wednesday and Friday at 11:00 Asia/Tehran, reads each post back, and records the post IDs and scheduled times.
-- A dry-run can be started under **Actions → Buffer LinkedIn Publisher → Run workflow** with `dry_run=true`. It validates the API connection, queue and public image URLs without scheduling posts.
-- Weekly analytics remain with the connected Metricool LinkedIn integration. Buffer's current support matrix distinguishes personal LinkedIn profiles from LinkedIn Pages; do not assume profile analytics are available through Buffer. Missing Metricool metrics must be reported as unavailable, not zero.
-
-## Cost and safety
-
-Buffer Free currently supports up to three connected channels and ten scheduled posts per channel, and includes API access. Two posts per week use a small fraction of that allowance. The GitHub workflow uses no paid model, paid media host or paid Metricool publishing feature.
-
-Never expose `BUFFER_API_KEY`. Never include personal contact information, country, private resume content or credentials in the public content queue. A queue entry or successful dry run is not a scheduled post; only a Buffer post ID and read-back status count.
+- The image builder only creates/hosts image files; it never publishes.
+- The Metricool scheduler refuses to create text-only posts when an image is missing or its public URL is not verified.
+- A queue entry or successful image build is not a scheduled post. Only a Metricool post ID and read-back status prove scheduling.
+- A scheduled post is not published. Only a later published state and public LinkedIn URL prove publication.
+- The public queue must contain only post copy intended for public LinkedIn publication. Never include API keys, personal contact data, location, resumes or private email content.
