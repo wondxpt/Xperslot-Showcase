@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "week_start": "2026-12-14",
-  "status": "ready_for_buffer_setup",
+  "status": "assets_ready",
   "posts": [
     {
       "post_key": "2026-12-16-xperslot-two-experiences",
@@ -12,7 +12,10 @@
       "image_headline": "Two experiences. One connected product.",
       "image_subtitle": "A clearer booking journey for customers and an operations workspace for businesses.",
       "image_theme": "product",
-      "image_alt_text": "A two-panel product graphic showing separate customer booking and business operations experiences connected within XperSlot."
+      "image_alt_text": "A two-panel product graphic showing separate customer booking and business operations experiences connected within XperSlot.",
+      "image_url": "https://raw.githubusercontent.com/wondxpt/Xperslot-Showcase/main/social-assets/2026-12-14/2026-12-16-xperslot-two-experiences.jpg",
+      "image_sha256": "9ac3197e0b5ee808a0b6a17c935d8c122683dc5e5b601ff8e48f4ee8936a5523",
+      "assets_status": "ready"
     },
     {
       "post_key": "2026-12-18-xperslot-contextual-messaging",
@@ -23,7 +26,11 @@
       "image_headline": "Keep conversations close to the work.",
       "image_subtitle": "Customer questions and business replies belong inside the service workflow.",
       "image_theme": "engineering",
-      "image_alt_text": "A two-panel product graphic illustrating customer questions and business replies within a service workflow."
+      "image_alt_text": "A two-panel product graphic illustrating customer questions and business replies within a service workflow.",
+      "image_url": "https://raw.githubusercontent.com/wondxpt/Xperslot-Showcase/main/social-assets/2026-12-14/2026-12-18-xperslot-contextual-messaging.jpg",
+      "image_sha256": "c285898b82fe94839289d753426d38fb827b4b7b5032111ce5e1e31a1d8eecf2",
+      "assets_status": "ready"
     }
-  ]
+  ],
+  "assets_built_at_utc": "2026-12-15T13:05:52.478247+00:00"
 }
