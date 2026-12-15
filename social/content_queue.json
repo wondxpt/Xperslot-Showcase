@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "week_start": "2026-12-14",
-  "status": "assets_verified",
+  "status": "ready",
   "posts": [
     {
       "post_key": "2026-12-16-xperslot-two-experiences",
@@ -32,5 +32,7 @@
       "assets_status": "verified"
     }
   ],
-  "assets_built_at_utc": "2026-12-15T13:05:52.478247+00:00"
+  "assets_built_at_utc": "2026-12-15T13:05:52.478247+00:00",
+  "assets_status": "pending",
+  "assets_requested_at_utc": "2026-12-15T13:06:19.080Z"
 }
