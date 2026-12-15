@@ -32,6 +32,8 @@ def main() -> None:
         post["assets_status"]="verified"
         print(f"[OK] Public image verified: {url}")
     queue["status"]="assets_verified"
+    queue["assets_status"]="verified"
+    queue["assets_verified_at_utc"]=__import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat()
     QUEUE_FILE.write_text(json.dumps(queue,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 
 
