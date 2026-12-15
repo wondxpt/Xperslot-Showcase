@@ -15,13 +15,13 @@ The secret is only read by GitHub-hosted Actions. It is not stored in this repos
 ## How it works
 
 - The ChatGPT Afternoon workflow creates exactly two distinct English posts on Mondays and writes them to `social/content_queue.json`.
-- The GitHub Action renders separate 1200×627 JPG assets with Pillow, commits those images, and uses immutable public `raw.githubusercontent.com` URLs.
-- At 16:00 Asia/Tehran each Monday, the publisher validates the Buffer account and LinkedIn channel, checks existing scheduled posts to prevent duplicates, creates two custom-time posts for Wednesday and Friday at 11:00 Asia/Tehran, reads each post back, and records the post IDs and scheduled times.
-- The weekly review Action reads Buffer's available LinkedIn metrics and writes `social/weekly_report.json`. Missing metrics are recorded as unavailable, not zero.
-- No paid Buffer feature or paid media host is used. Buffer's Free API quota is more than sufficient for two posts per week and one weekly review.
+- At 16:00 Asia/Tehran each Monday, the publisher Action creates two separate 1200×627 JPG assets with Pillow, commits them to this public repository, and uses immutable public `raw.githubusercontent.com` URLs.
+- The Action validates the Buffer personal API key and connected LinkedIn profile, checks existing posts to prevent duplicates, creates two custom-time posts for Wednesday and Friday at 11:00 Asia/Tehran, reads each post back, and records the post IDs and scheduled times.
+- A dry-run can be started under **Actions → Buffer LinkedIn Publisher → Run workflow** with `dry_run=true`. It validates the API connection, queue and public image URLs without scheduling posts.
+- Weekly analytics remain with the connected Metricool LinkedIn integration. Buffer's current support matrix distinguishes personal LinkedIn profiles from LinkedIn Pages; do not assume profile analytics are available through Buffer. Missing Metricool metrics must be reported as unavailable, not zero.
 
-## Manual test
+## Cost and safety
 
-Use **Actions → Buffer LinkedIn Publisher → Run workflow** and leave `dry_run=true` to validate the API key, account, channel, queue and public image URLs without scheduling posts. Scheduled runs publish only after the account secret is configured and the queue contains two validated posts.
+Buffer Free currently supports up to three connected channels and ten scheduled posts per channel, and includes API access. Two posts per week use a small fraction of that allowance. The GitHub workflow uses no paid model, paid media host or paid Metricool publishing feature.
 
-The publisher never logs the API key. A draft, generated image or successful dry run is not counted as a scheduled/published post; only a Buffer post ID and read-back status count.
+Never expose `BUFFER_API_KEY`. Never include personal contact information, country, private resume content or credentials in the public content queue. A queue entry or successful dry run is not a scheduled post; only a Buffer post ID and read-back status count.
